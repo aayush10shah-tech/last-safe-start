@@ -23,6 +23,9 @@ describe('makePlan', () => {
     expect(p.feasible).toBe(true);
     expect(p.rows.map((r) => r.lastSafeStart)).toEqual([1, 1]);
     expect(p.days[0].work.reduce((s, w) => s + w.hours, 0)).toBe(2);
+    // No spare time, so taking today off would break the plan.
+    expect(p.spare).toEqual({ date: addDays(today, 2), hours: 0 });
+    expect(makePlan({ today, week: every(2), buffer: 1, skipToday: true, tasks: [t('a', 2, 3), t('b', 2, 3)] }).feasible).toBe(false);
   });
 
   it('reports the worst shortfall when nothing works', () => {
@@ -30,6 +33,7 @@ describe('makePlan', () => {
     expect(p.feasible).toBe(false);
     expect(p.rows.every((r) => r.lastSafeStart === null)).toBe(true);
     expect(p.shortfall).toEqual({ date: addDays(today, 2), need: 5, have: 3 });
+    expect(p.spare).toBeNull();
   });
 
   it('applies the time buffer and rounds up to half hours', () => {

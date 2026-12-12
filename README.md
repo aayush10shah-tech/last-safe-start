@@ -6,6 +6,7 @@ Type in your assignments, when each must be finished, and how many hours you thi
 
 - **the last day you can start each assignment** and still finish everything on time, shown like a departure board, soonest first;
 - **what to do tonight**, and a day-by-day plan;
+- **how much spare time you have** before your tightest deadline, and whether you can take today off;
 - **when no plan fits**, the date where you fall short and by how many hours, so you can ask for an extension early instead of the night before.
 
 "What if I skip today?" shows what happens to every date if you take tonight off.
@@ -22,6 +23,7 @@ Students with several deadlines at once. Most planners list due dates. A due dat
 - **Plan: earliest deadline first.** Each day, your free time goes to the unfinished assignment that is due soonest. With one person and work that can be split across days, this order finishes everything on time whenever any plan can. So if it fails, no plan exists, and the app says so.
 - **Last safe start.** For each assignment, the app tries later and later start days and re-runs the plan. It keeps the last day where everything still finishes. Each date assumes you follow the plan for the other assignments.
 - **Shortfall.** When nothing fits, the app checks each finish-by date and compares the work due by then with the free time until then. It reports the worst gap.
+- **Spare time.** When a plan fits, the same check gives the smallest amount of free time left over before any finish-by date. Taking today off works only if that is at least today's free time.
 - **Estimate buffer.** People tend to underestimate how long work takes, so you can add 25% or 50% to every estimate.
 
 The code: [`src/plan.ts`](src/plan.ts) is the planner and [`tests/plan.test.ts`](tests/plan.test.ts) has its tests. The interface is in [`src/App.tsx`](src/App.tsx).

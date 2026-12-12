@@ -27,6 +27,7 @@ export type Plan = {
   overdue: Task[]; // finish-by date already passed
   days: { date: string; free: number; work: { id: string; hours: number }[] }[];
   shortfall: { date: string; need: number; have: number } | null; // worst gap when not feasible
+  spare: { date: string; hours: number } | null; // least free time left over before any finish-by date, when feasible
 };
 
 const MS = 86400000;
@@ -76,17 +77,19 @@ export function makePlan({ today, tasks, week, buffer, skipToday }: Input): Plan
     return null;
   });
 
+  // With every assignment available today, a plan exists exactly when, for every finish-by
+  // date, the work due by then fits in the free time until then. The tightest date gives the
+  // shortfall (no plan) or the spare time (plan fits). Skipping today works only if the spare
+  // time is at least today's free time.
   let shortfall: Plan['shortfall'] = null;
-  if (!base.onTime) {
-    // With every assignment available today, a plan exists exactly when, for every finish-by
-    // date, the work due by then fits in the free time until then. Report the worst date.
-    let worst = 0;
-    for (const k of [...new Set(deadline)].sort((a, b) => a - b)) {
-      const want = need.reduce((s, n, i) => s + (deadline[i] <= k ? n : 0), 0);
-      let have = 0; for (let d = 0; d <= k; d++) have += cap(d);
-      if (want - have > worst) { worst = want - have; shortfall = { date: addDays(today, k), need: want / 2, have: have / 2 }; }
-    }
+  let spare: Plan['spare'] = null;
+  for (const k of [...new Set(deadline)].sort((a, b) => a - b)) {
+    const want = need.reduce((s, n, i) => s + (deadline[i] <= k ? n : 0), 0);
+    let have = 0; for (let d = 0; d <= k; d++) have += cap(d);
+    if (want > have && (!shortfall || want - have > (shortfall.need - shortfall.have) * 2)) shortfall = { date: addDays(today, k), need: want / 2, have: have / 2 };
+    if (!spare || (have - want) / 2 < spare.hours) spare = { date: addDays(today, k), hours: (have - want) / 2 };
   }
+  if (!base.onTime) spare = null;
 
   const rows: Row[] = live.map((task, i) => ({ task, slots: need[i], deadline: deadline[i], lastSafeStart: safe[i], finishDay: base.finish[i] }));
   rows.sort((a, b) => (a.lastSafeStart ?? -1) - (b.lastSafeStart ?? -1) || a.deadline - b.deadline);
@@ -95,5 +98,5 @@ export function makePlan({ today, tasks, week, buffer, skipToday }: Input): Plan
     free: cap(d) / 2,
     work: day.map((s, i) => ({ id: live[i].id, hours: s / 2 })).filter((w) => w.hours > 0),
   }));
-  return { feasible: base.onTime, rows, overdue, days, shortfall };
+  return { feasible: base.onTime, rows, overdue, days, shortfall, spare };
 }

@@ -1,0 +1,144 @@
+[
+ {
+  "scene": "title",
+  "pre": 0.6,
+  "lines": [
+   [
+    "Last Safe Start. A homework planner that answers one question: when do I actually have to start?",
+    1.0
+   ]
+  ]
+ },
+ {
+  "scene": "problem",
+  "pre": 0.3,
+  "lines": [
+   [
+    "Most planners show when work is due.",
+    0.35
+   ],
+   [
+    "But a due date doesn't tell you when to start. That depends on everything else due the same week.",
+    0.35
+   ],
+   [
+    "So a lot of students find out too late, usually the night before.",
+    0.9
+   ]
+  ]
+ },
+ {
+  "scene": "board",
+  "pre": 0.3,
+  "lines": [
+   [
+    "Here's a made-up week. Five assignments, each with a finish-by date and an estimate of the hours.",
+    0.3
+   ],
+   [
+    "On the right, how many free hours I have on each day of the week.",
+    0.4
+   ],
+   [
+    "The board lists every assignment by its last safe start: the latest day I can begin it and still finish everything on time.",
+    0.3
+   ],
+   [
+    "Spanish and chem can each wait a day. The book talk slides can wait eight.",
+    0.6
+   ]
+  ]
+ },
+ {
+  "scene": "tonight",
+  "pre": 0.2,
+  "lines": [
+   [
+    "Below that is tonight's plan, and a day-by-day schedule that fits inside my free time.",
+    0.8
+   ]
+  ]
+ },
+ {
+  "scene": "surprise",
+  "pre": 0.2,
+  "lines": [
+   [
+    "Now a surprise. My bio teacher announces a test in two days, so I add an hour and a half of review.",
+    0.5
+   ],
+   [
+    "No plan fits anymore. The app tells me exactly where I fall short, and by how much.",
+    0.6
+   ]
+  ]
+ },
+ {
+  "scene": "fix",
+  "pre": 0.2,
+  "lines": [
+   [
+    "So I find an hour and a half more on Sunday.",
+    0.4
+   ],
+   [
+    "Now it fits again, but with zero hours to spare. Every free hour until Friday is needed, so the app warns me that taking today off would break the plan.",
+    0.8
+   ]
+  ]
+ },
+ {
+  "scene": "skip",
+  "pre": 0.2,
+  "lines": [
+   [
+    "What if I take tonight off anyway? One click shows it: then nothing fits.",
+    0.4
+   ],
+   [
+    "I find that out tonight, not on Thursday night.",
+    0.9
+   ]
+  ]
+ },
+ {
+  "scene": "how",
+  "pre": 0.3,
+  "lines": [
+   [
+    "How it works. Each day, my free time goes to the assignment that's due soonest. That's called earliest deadline first.",
+    0.3
+   ],
+   [
+    "For one person, with work that can be split across days, it finishes on time whenever any plan can. So when it fails, no plan exists.",
+    0.3
+   ],
+   [
+    "For each assignment, the app tries later and later start days and keeps the last one that still works.",
+    0.3
+   ],
+   [
+    "It's React and TypeScript, with tests for the planner. There's no server: the list stays in your browser.",
+    0.9
+   ]
+  ]
+ },
+ {
+  "scene": "impact",
+  "pre": 0.3,
+  "lines": [
+   [
+    "It's for any student juggling several deadlines. It's free, there's no account, and nothing is uploaded.",
+    0.3
+   ],
+   [
+    "It's only as good as your hour estimates, so you can add a buffer if you always run over.",
+    0.3
+   ],
+   [
+    "Last Safe Start. Made by Aayush Shah, with the assistance of Claude Code.",
+    1.4
+   ]
+  ]
+ }
+]

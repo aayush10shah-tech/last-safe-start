@@ -71,6 +71,12 @@ export function App() {
               {hrs(plan.shortfall.have)} free. Find {hrs(plan.shortfall.need - plan.shortfall.have)} more, cut scope, or ask for an extension now, while it is still early.
             </div>
           )}
+          {plan.feasible && plan.spare && (
+            <p className={`spare-line${!s.skipToday && plan.spare.hours < (tonight?.free ?? 0) ? ' tight' : ''}`}>
+              Spare time: <b>{hrs(plan.spare.hours)}</b> before {nice(plan.spare.date)}.{' '}
+              {s.skipToday ? 'Even with today off, everything fits.' : plan.spare.hours < (tonight?.free ?? 0) ? 'Taking today off would break the plan.' : 'You could take today off and still finish.'}
+            </p>
+          )}
           {plan.rows.length === 0 ? (
             <p className="empty">No assignments with a future finish-by date. Add one on the right.</p>
           ) : (
@@ -138,15 +144,19 @@ export function App() {
 
         <section className="form" aria-labelledby="form-h">
           <h2 id="form-h">Your assignments</h2>
-          {s.tasks.map((t, i) => (
-            <fieldset key={t.id} className="task">
-              <legend className="track">{String.fromCharCode(65 + i)}</legend>
-              <label className="wide">Assignment<input value={t.name} placeholder="e.g. Lab report" onChange={(e) => edit(t.id, { name: e.target.value })} /></label>
-              <label>Finish by<input type="date" value={t.finishBy} onChange={(e) => e.target.value && edit(t.id, { finishBy: e.target.value })} /></label>
-              <label>Hours<input type="number" min="0" step="0.5" value={t.hours} onChange={(e) => edit(t.id, { hours: Math.max(0, +e.target.value || 0) })} /></label>
-              <button type="button" className="x" aria-label={`Remove ${t.name || 'assignment'}`} onClick={() => setS({ ...s, tasks: s.tasks.filter((x) => x.id !== t.id) })}>×</button>
-            </fieldset>
-          ))}
+          {s.tasks.length > 0 && <div className="task head" aria-hidden="true"><span /><span>Assignment</span><span>Finish by</span><span>Hours</span></div>}
+          {s.tasks.map((t, i) => {
+            const L = String.fromCharCode(65 + i);
+            return (
+              <div key={t.id} className="task" role="group" aria-label={`Assignment ${L}`}>
+                <span className="track" aria-hidden="true">{L}</span>
+                <input aria-label={`Assignment ${L} name`} value={t.name} placeholder="e.g. Lab report" onChange={(e) => edit(t.id, { name: e.target.value })} />
+                <input aria-label={`Assignment ${L} finish by`} type="date" value={t.finishBy} onChange={(e) => e.target.value && edit(t.id, { finishBy: e.target.value })} />
+                <input aria-label={`Assignment ${L} hours`} type="number" min="0" step="0.5" value={t.hours} onChange={(e) => edit(t.id, { hours: Math.max(0, +e.target.value || 0) })} />
+                <button type="button" className="x" aria-label={`Remove ${t.name || `assignment ${L}`}`} onClick={() => setS({ ...s, tasks: s.tasks.filter((x) => x.id !== t.id) })}>×</button>
+              </div>
+            );
+          })}
           <button type="button" onClick={add}>+ Add assignment</button>
 
           <h2>Free hours for homework</h2>
